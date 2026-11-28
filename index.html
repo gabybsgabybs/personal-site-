@@ -21,10 +21,6 @@
 <meta name="twitter:description" content="Gabriela Belo is a product and growth lead who builds, grows and monetizes AI products for global markets. Fourteen years at Canva, LinkedIn, PayPal, Google and BCG.">
 <meta name="twitter:image" content="https://gabrielabelo.com/og-image.jpg">
 <meta name="twitter:image:alt" content="Gabriela Belo, product and growth lead for AI and international expansion">
-<script>
-/* Show the sunrise intro on the first visit only */
-try{ if(localStorage.getItem('gb-intro-seen')) document.documentElement.classList.add('intro-seen'); }catch(e){}
-</script>
 <link rel="canonical" href="https://gabrielabelo.com/">
 <link rel="alternate" hreflang="en" href="https://gabrielabelo.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabrielabelo.com/pt">
@@ -642,7 +638,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 14px)}
 /* ============================================================
    SITE CRITIQUE FIXES — 2026-11-27
    1. Card fronts show the result, so a skimmer gets the payoff without flipping.
-   2. Intro: about 1.5s, and only on the first visit (see the head script).
+   2. Intro: about 1.5s, on every visit.
    3. Mobile nav: one row with a compact menu instead of links wrapping on three lines.
    4. Contact: a visible "Email me" button with the address written out.
    ============================================================ */
@@ -650,7 +646,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 14px)}
 .front-body .result{font-size:14px;line-height:1.45;color:var(--ink);display:flex;gap:8px;align-items:baseline;margin-top:2px}
 .front-body .result b{flex:none;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#FFFCF5;background:var(--accent);border-radius:6px;padding:3px 6px;line-height:1.2;position:relative;top:-1px}
 
-/* 2. shorter intro, skipped on return visits */
+/* 2. shorter intro */
 .intro{animation:curtainUp .5s cubic-bezier(.7,0,.2,1) 1s both}
 .intro .rings{animation:ringsGrow 1.05s cubic-bezier(.2,.7,.2,1) 0s both}
 .intro .sun{animation:sunRise .9s cubic-bezier(.2,.8,.2,1) .05s both}
@@ -658,7 +654,6 @@ section[id]{scroll-margin-top:calc(var(--navh) + 14px)}
 .intro .palm{animation:fadeUp .35s ease .5s both}
 .intro .hint{animation:fadeUp .3s ease .15s both}
 .intro.skip{animation:curtainUp .4s cubic-bezier(.7,0,.2,1) 0s both}
-html.intro-seen .intro{display:none}
 
 /* 3. compact menu on phones */
 .nav-toggle{display:none}
@@ -1222,8 +1217,7 @@ html.intro-seen .intro{display:none}
       /* iOS restores a stale scroll offset when the scroll lock is released. */
       if(!touched) scrollTo(0,0);
     };
-    let seen=false; try{ seen=!!localStorage.getItem('gb-intro-seen'); localStorage.setItem('gb-intro-seen','1'); }catch(e){}
-    if(reduce || seen){ finish(); }
+    if(reduce){ finish(); }
     else{
       document.documentElement.classList.add('intro-lock');
       intro.addEventListener('animationend', e=>{ if(e.target===intro) finish(); });
